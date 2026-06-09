@@ -38,14 +38,17 @@ cd dataset
 # download LLFF dataset
 gdown 16VnMcF1KJYxN9QId6TClMsZRahHNMW5g
 
-# run colmap to obtain initial point clouds with limited viewpoints
-python tools/colmap_llff.py
-
 # download MipNeRF-360 dataset
 wget http://storage.googleapis.com/gresearch/refraw360/360_v2.zip
 unzip -d mipnerf360 360_v2.zip
 
-# run colmap on MipNeRF-360 dataset
+# back to the repo root: the colmap scripts resolve the dataset/ path relative to it
+cd ..
+
+# run colmap to obtain initial point clouds with limited viewpoints (LLFF scenes run in parallel)
+python tools/colmap_llff.py
+
+# run colmap on MipNeRF-360 dataset (first set base_path in tools/colmap_360.py to your dataset/mipnerf360 path)
 python tools/colmap_360.py
 ``` 
 
