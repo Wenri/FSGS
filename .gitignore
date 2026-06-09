@@ -1,6 +1,10 @@
 *.pyc
 .vscode
-output
+# raw datasets stay local; curated COLMAP artifacts under dataset/ are force-added (LFS)
+dataset/
+# outputs ignored except the archived horns model
+output/*
+!output/horns
 build
 diff_rasterization/diff_rast.egg-info
 diff_rasterization/dist

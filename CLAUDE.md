@@ -25,12 +25,14 @@ Its `setup.py` passes `-I .../third_party/glm/` to nvcc — that GLM include pat
 
 ## Data prep
 
+**This fork ships the curated COLMAP outputs for all 8 LLFF scenes via Git LFS** (`dataset/nerf_llff_data/<scene>/3_views/`: `dense/fused.ply` + cameras, triangulated sparse model, SIFT `database.db`). Clone with `git lfs` installed. To train, you only need to re-download the raw LLFF images into `dataset/` (see README); the expensive MVS step is already done. An archived trained model lives at `output/horns/` (with trimmed training logs in `output/horns/logs/`).
+
 ```bash
-# from repo root (dataset/ is git-ignored, local-only, ~tens of GB — never commit it)
+# only needed to REGENERATE the artifacts; run from repo root (raw dataset/ is git-ignored)
 python tools/colmap_llff.py     # SfM + dense MVS on LLFF, writes {n}_views/dense/fused.ply per scene
-python tools/colmap_360.py      # same for MipNeRF-360
+python tools/colmap_360.py      # same for MipNeRF-360 (edit its hardcoded base_path first)
 ```
-`tools/colmap_llff.py` was locally modified to process scenes in parallel (`multiprocessing.Pool`) and use a **relative** `dataset/` path; run it from the repo root. Training consumes the **dense** fused point cloud by default.
+`tools/colmap_llff.py` was locally modified to process scenes in parallel (`multiprocessing.Pool`) and use a **relative** `dataset/` path; run it from the repo root. Training consumes the **dense** fused point cloud by default. Note the MVS intermediates (depth/normal maps, ~0.5 GB/scene) are deliberately not kept — only the final products.
 
 ## Train / render / evaluate
 
@@ -75,4 +77,4 @@ python metrics.py --source_path dataset/nerf_llff_data/horns/ --model_path outpu
 
 - `ModelParams._images` defaults to `images_8` (8× downsampled LLFF images). Override with `-i images_4`, etc.
 - COLMAP scripts and some paths assume execution from the repo root.
-- `git add` specific files when committing — never `git add -A` (the untracked `dataset/` and `*.egg-info` build artifacts would get swept in).
+- `git add` specific files when committing — never `git add -A`. `dataset/` is ignored: raw downloads stay local, and adding new curated artifacts there requires `git add -f` (they're LFS-tracked via `.gitattributes`).

@@ -1,0 +1,1 @@
+Namespace(sh_degree=3, source_path='/wd_blue/cproj/FSGS/dataset/nerf_llff_data/horns', model_path='output/horns', images='images_8', resolution=-1, white_background=False, data_device='cuda', eval=True, n_views=3)

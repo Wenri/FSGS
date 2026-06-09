@@ -30,6 +30,8 @@ conda activate FSGS
 ## Data Preparation
 In data preparation step, we reconstruct the sparse view inputs using SfM using the camera poses provided by datasets. Next, we continue the dense stereo matching under COLMAP with the function `patch_match_stereo` and obtain the fused stereo point cloud from `stereo_fusion`. 
 
+> **Note (this fork):** the resulting COLMAP outputs for all 8 LLFF scenes (`3_views/` — fused dense point cloud, cameras, triangulated model, feature database) are already included in this repository via **Git LFS**, so you can skip the COLMAP steps below for LLFF: just `git lfs pull` and download the raw LLFF images. A trained 3-view `horns` model is also included under `output/horns/`.
+
 ``` 
 cd FSGS
 mkdir dataset 

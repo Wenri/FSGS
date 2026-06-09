@@ -1,0 +1,5 @@
+dataset/**/*.bin filter=lfs diff=lfs merge=lfs -text
+dataset/**/database.db filter=lfs diff=lfs merge=lfs -text
+output/**/*.ply filter=lfs diff=lfs merge=lfs -text
+dataset/**/*.ply filter=lfs diff=lfs merge=lfs -text
+dataset/**/*.vis filter=lfs diff=lfs merge=lfs -text
